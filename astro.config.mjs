@@ -6,15 +6,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://graninas.com',
   trailingSlash: 'always',
-  integrations: [
-    sitemap({
-      // Старую страницу-редирект «Лунного сияния» в sitemap не включаем (она noindex);
-      // новое произведение с датированным URL остаётся в карте сайта.
-      filter: (page) => decodeURIComponent(new URL(page).pathname) !== '/лунное-сияние/',
-    }),
-  ],
-  redirects: {
-  },
+  integrations: [sitemap()],
 });
+
 
 

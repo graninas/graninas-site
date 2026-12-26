@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
  * Проверяет собранный сайт (dist/):
- * 1. Каждый URL из старого sitemap WordPress либо собран, либо осознанно исключён,
- *    либо отдаётся редиректом на существующую страницу.
+ * 1. Каждый URL из старого sitemap WordPress либо собран, либо осознанно исключён.
  * 2. Исключённые страницы действительно не собираются.
  * 3. Все внутренние ссылки и ресурсы в dist/**\/*.html ведут на существующие файлы.
  *
@@ -25,10 +24,8 @@ const EXCLUDED = new Map([
   ['/talks/', 'удалённый русский дубль докладов'],
   ['/blog/', 'удалённая пустая страница «Блог»'],
   ['/подкаст-как-и-зачем-писать-технически/', 'страница подкаста убрана по решению автора'],
+  ['/лунное-сияние/', 'старый URL страницы «Лунное сияние»; редирект не делаем'],
 ]);
-
-/** Ожидаемые редиректы: старый путь → новый путь. */
-const REDIRECTS = new Map([['/лунное-сияние/', '/2026/07/24/лунное-сияние/']]);
 
 /** URL, которых не было в старом sitemap, но которые обязаны существовать. */
 const EXTRA_EXPECTED = ['/2026/07/24/лунное-сияние/'];
@@ -98,7 +95,6 @@ const oldUrls = await loadOldSitemap();
 const oldPaths = [...new Set(oldUrls.map((url) => normalizeUrlPath(new URL(url).pathname)))].sort();
 
 let migrated = 0;
-let redirected = 0;
 let excluded = 0;
 
 for (const urlPath of oldPaths) {
@@ -106,30 +102,6 @@ for (const urlPath of oldPaths) {
     excluded += 1;
     if (await findInDist(urlPath)) {
       errors.push(`Исключённая страница не должна собираться: ${urlPath}`);
-    }
-    continue;
-  }
-
-  if (REDIRECTS.has(urlPath)) {
-    redirected += 1;
-    const redirectTarget = REDIRECTS.get(urlPath);
-    const file = await findInDist(urlPath);
-    if (!file) {
-      errors.push(`Нет страницы-редиректа: ${urlPath}`);
-      continue;
-    }
-    const html = await readFile(file, 'utf8');
-    const match = html.match(/http-equiv="refresh"[^>]*url=([^">]+)"/i);
-    if (!match) {
-      errors.push(`Файл есть, но это не редирект: ${urlPath}`);
-      continue;
-    }
-    const actualTarget = normalizeUrlPath(match[1]);
-    if (actualTarget !== redirectTarget) {
-      errors.push(`Редирект ${urlPath} ведёт на ${actualTarget}, ожидалось ${redirectTarget}`);
-    }
-    if (!(await findInDist(redirectTarget))) {
-      errors.push(`Цель редиректа отсутствует в сборке: ${redirectTarget}`);
     }
     continue;
   }
@@ -185,7 +157,6 @@ for (const item of broken) {
 
 console.log(`Старый sitemap: ${oldPaths.length} уникальных URL`);
 console.log(`  ✓ перенесено:  ${migrated}`);
-console.log(`  ↪ редиректы:   ${redirected}`);
 console.log(`  ⊘ исключено:   ${excluded}`);
 for (const [urlPath, reason] of EXCLUDED) console.log(`      ${urlPath} — ${reason}`);
 
