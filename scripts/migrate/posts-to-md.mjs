@@ -43,6 +43,12 @@ const BROKEN_LINKS = new Map([
   ['/2019/02/13/возвращаясь-к-жизни/', '/2019/02/13/returning-to-the-life/'],
   ['/2019/02/13/звезда-надежды/', '/2019/02/13/the-star-of-hope/'],
   ['/2019/02/22/сеть-телеграма/', '/2019/02/22/telegrams-net/'],
+  // «Сага о C++»: оглавление ссылается на старый кириллический слаг (в HTML — percent-encoded).
+  [
+    '/2019/02/15/%d1%81%d0%b0%d0%b3%d0%b0-%d0%be-c-%d0%b2-%d1%82%d1%80%d0%b5%d1%85-%d1%87%d0%b0%d1%81%d1%82%d1%8f%d1%85-%d0%b8-%d1%81-%d0%be%d0%b4%d0%bd%d0%b8%d0%bc-%d0%b4%d0%be%d0%bf%d0%be%d0%bb%d0%bd%d0%b5%d0%bd/',
+    '/2019/02/15/cpp-saga/',
+  ],
+  ['/2019/02/15/сага-о-c-в-трех-частях-и-с-одним-дополнен/', '/2019/02/15/cpp-saga/'],
 ]);
 
 /** Ссылки в /creations/, которые не сводятся к пути поста. */
@@ -227,6 +233,20 @@ function createTurndown() {
       .split(/\s+/)
       .includes(className);
 
+  // Заголовки с id (например, якоря оглавления «Саги о C++»): сохраняем якорь перед заголовком.
+  turndown.addRule('wpHeadingWithId', {
+    filter: (node) => /^H[1-6]$/.test(node.nodeName) && Boolean(node.getAttribute('id')),
+    replacement: (content, node) => {
+      const level = Number(node.nodeName[1]);
+      const id = String(node.getAttribute('id')).replaceAll('"', '&quot;');
+      const text = content
+        .trim()
+        .replace(/\s*\n\s*/g, ' ')
+        .trim();
+      return `\n\n<a id="${id}"></a>\n\n${'#'.repeat(level)} ${text}\n\n`;
+    },
+  });
+
   // Стихи WordPress: сохраняем как HTML-блок, чтобы не потерять переносы строк.
   turndown.addRule('wpVerse', {
     filter: (node) => node.nodeName === 'PRE' && hasClass(node, 'wp-block-verse'),
@@ -349,8 +369,6 @@ let written = 0;
 const skipped = [];
 
 for (const source of sources) {
-  if (options.only && !options.only.has(source.wpId)) continue;
-
   const sectionInfo = sections.get(source.permalink);
   const poem =
     source.kind === 'poem' ||
@@ -390,6 +408,12 @@ for (const source of sources) {
     section: sectionInfo?.section ?? null,
     order: sectionInfo?.order ?? null,
   });
+
+  // При --only обрабатываем только указанные записи, но manifest всегда содержит все.
+  if (options.only && !options.only.has(source.wpId)) {
+    skipped.push(fileName);
+    continue;
+  }
 
   if (!options.force && !options.only && (await fileExists(filePath))) {
     skipped.push(fileName);
