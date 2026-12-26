@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import WorkLayout from '../layouts/WorkLayout.astro';
+
+/**
+ * Catch-all для произведений: каждый файл из src/content/works/
+ * рендерится по своему замороженному permalink (в т. ч. /YYYY/MM/DD/<slug>/).
+ * Статические страницы (/, /my-books/, /creations/ и т. д.) имеют приоритет.
+ */
+export async function getStaticPaths() {
+  const works = await getCollection('works', (entry) => !entry.data.draft);
+
+  return works.map((entry) => ({
+    params: { path: entry.data.permalink.replace(/^\/|\/$/g, '') },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<WorkLayout entry={entry}>
+  <Content />
+</WorkLayout>

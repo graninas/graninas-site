@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# миграция: snapshot старого сайта WordPress (генерируется скриптами)
+migration/

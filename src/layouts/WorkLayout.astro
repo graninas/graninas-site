@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+
+interface Props {
+  entry: CollectionEntry<'works'>;
+}
+
+const { entry } = Astro.props;
+const { title, date, genres, lang } = entry.data;
+
+const dateLabel = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(date);
+
+const meta = genres.length > 0 ? `${dateLabel} · ${genres.join(', ')}` : dateLabel;
+const backLabel = lang === 'ru' ? '← К списку произведений' : '← All works';
+---
+
+<Base title={title} lang={lang}>
+  <article class="work">
+    <header class="work__header">
+      <h1>{title}</h1>
+      <p class="work__meta">{meta}</p>
+    </header>
+    <div class="work__content">
+      <slot />
+    </div>
+    <p class="work__back"><a href="/creations/">{backLabel}</a></p>
+  </article>
+</Base>

@@ -9,11 +9,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "migrate:fetch": "node scripts/migrate/fetch-wp.mjs",
+    "migrate:media": "node scripts/migrate/fetch-media.mjs",
+    "migrate:posts": "node scripts/migrate/posts-to-md.mjs"
   },
   "dependencies": {
     "@fontsource/alegreya": "^6.0.0",
     "@fontsource/merriweather": "^6.0.0",
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
   }
 }

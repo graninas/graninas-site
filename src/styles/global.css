@@ -392,3 +392,24 @@ pre.preformatted {
   }
 }
 
+
+/* --- Страница произведения ------------------------------------------------ */
+
+.work__meta {
+  margin: -0.75rem 0 2.25rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.work__content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+}
+
+.work__back {
+  margin-top: 3rem;
+  font-size: 0.95rem;
+}
+
