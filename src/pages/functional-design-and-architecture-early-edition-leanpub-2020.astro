@@ -1,0 +1,255 @@
+---
+import BookLayout from '../layouts/BookLayout.astro';
+import { books } from '../data/books';
+import { firstEditionPatrons } from '../data/patrons';
+
+const book = books[3];
+---
+
+<BookLayout
+  title="Functional Design and Architecture"
+  cover={book.cover}
+  coverAlt={book.coverAlt}
+  actions={[
+    {
+      label: 'Buy Functional Design and Architecture on LeanPub',
+      href: 'https://leanpub.com/functional-design-and-architecture',
+    },
+  ]}
+>
+  <p>
+    FDaA is a self-published book about building real programs in static functional languages. It talks
+    about application architectures, design patterns, best practices, approaches, and other important
+    topics of Software Design.
+  </p>
+
+  <p>
+    The book has a newer edition published by Manning Publications in 2024:{' '}
+    <a href="/functional-design-and-architecture-book/"
+      >Functional Design and Architecture: Examples in Haskell</a
+    >
+  </p>
+
+  <p>
+    FDaA is a <strong>fundamental book about Software Design</strong> in Haskell and other functional
+    languages. The main idea of this book is to provide a comprehensive source of knowledge and a complete
+    methodology for building real-world applications. Application architectures, best practices, design
+    patterns, and approaches – all the information you need to achieve a simple, maintainable, testable
+    code with low complexity and low risks. By reading this book, you’ll learn many useful techniques:
+    from the requirement analysis to the implementation of particular subsystems such as SQL and NoSQL
+    databases, multithreading, and logging. You’ll learn about design principles, application layers,
+    functional interfaces, Inversion of Control, and Dependency Injection.
+  </p>
+
+  <p>
+    <strong>The book is very practical.</strong> Application architectures, best practices, design
+    patterns and approaches, – all the information you need to achieve a simple, maintainable, testable
+    code with low complexity and low risks. By reading this book, you’ll learn many useful techniques:
+    from the requirement analysis to the implementation of particular subsystems such as SQL and NoSQL
+    databases, multithreading, logging. You’ll learn about design principles, application layers,
+    functional interfaces, Inversion of Control and Dependency Injection in Haskell.
+  </p>
+
+  <p>
+    It will be useful for software engineers who want to improve their software design skills with a
+    strong relation to many advanced Haskell concepts.
+  </p>
+
+  <p>
+    <em>The book requires a certain level of Haskell knowledge, up to intermediate.</em>
+  </p>
+
+  <p>
+    The book covers a big gap in the Haskell ecosystem: the lack of resources about high-level application
+    design. It’s also important that the ideas from the book were used in real production with great
+    success. The book offers my own methodology – Functional Declarative Design, with Hierarchical Free
+    Monads as a core technology. Using this methodology, I created several real-world frameworks, and
+    they are driving a successful business in several companies.
+  </p>
+
+  <h2>Topics</h2>
+
+  <ul>
+    <li>Architecture modelling, requirements analysis, subsystems design from the FP point of view</li>
+    <li>Layering</li>
+    <li>Embedded and external DSLs and domain modelling</li>
+    <li>Subsystems and services</li>
+    <li>Free Monads as functional interfaces</li>
+    <li>
+      Other types of functional interfaces: Final Tagless, ReaderT pattern, Service Handle Pattern,
+      GADTs
+    </li>
+    <li>Hierarchical Free Monads as a basis for effects</li>
+    <li>Frameworks</li>
+    <li>Inversion of Control and Dependency Injection in FP</li>
+    <li>Applicability of the mainstream techniques and principles such as UML, SOLID, GRASP</li>
+    <li>Interaction with impure subsystems</li>
+    <li>Project structuring</li>
+    <li>Incorporation of SQL DBs, KV DBs</li>
+    <li>Design of business logic</li>
+    <li>Design of web services and console applications</li>
+    <li>And many other high-level topics</li>
+  </ul>
+
+  <h2>Related projects and materials</h2>
+
+  <p>There are several real-world projects based on the ideas from the book:</p>
+
+  <ul>
+    <li>
+      <a href="https://github.com/juspay/euler-hs" target="_blank" rel="noopener noreferrer"
+        >Juspay’s EulerHS</a
+      > framework (Haskell). A full-fledged framework for simple building web backends in Haskell. Has
+      many subsystems already integrated. Provides own philosophy of layering, testing, application
+      architecture. The older brother of Hydra. Supports SQL DBs (MySQL, Postgres, SQLite), KVDBs
+      (Redis), logging, multithreading, automatic regression testing and more.
+    </li>
+    <li>
+      <a href="https://github.com/juspay/purescript-presto" target="_blank" rel="noopener noreferrer"
+        >Juspay’s Presto</a
+      > framework (PureScript). Framework for building mobile apps using a handy eDSL.
+    </li>
+    <li>
+      <a
+        href="https://github.com/juspay/purescript-presto-backend"
+        target="_blank"
+        rel="noopener noreferrer">Juspay’s Presto.Backend</a
+      > framework (PureScript). Framework for web backends.
+    </li>
+  </ul>
+
+  <p>The book is project-based. Actually, 2-projects-based.</p>
+
+  <ul>
+    <li>
+      <a href="https://github.com/graninas/Andromeda" target="_blank" rel="noopener noreferrer"
+        >Andromeda</a
+      >. A SCADA-like application and simulator for starship control. The first 5 chapters of the book
+      describe the architecture and design of this project.
+    </li>
+    <li>
+      <a href="https://github.com/graninas/Hydra" target="_blank" rel="noopener noreferrer">Hydra</a>{' '}
+      framework (Haskell). A full-fledged Free Monadic framework to build web services and console
+      applications in Haskell. Supports various SQL DBs, KV DBs, logging, state, multithreading etc. It
+      also provides several demo applications and testing facilities. Hydra has 3 different engines based
+      on Final Tagless, Hierarchical Free Monads and Hierarchical Church Free Monads to provide a common
+      basis for comparison of these approaches.
+    </li>
+  </ul>
+
+  <p>My articles about Hierarchical Free Monads:</p>
+
+  <ul>
+    <li>
+      <a
+        href="https://github.com/graninas/hierarchical-free-monads-the-most-developed-approach-in-haskell"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Hierarchical Free Monads: The Most Developed Approach In Haskell (article)</a
+      >
+    </li>
+    <li>
+      <a
+        href="https://github.com/graninas/automatic-whitebox-testing-showcase"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Automatic White-Box Testing with Free Monads (article, showcase)</a
+      >
+    </li>
+    <li>
+      <a
+        href="https://gist.github.com/graninas/9beb8df5d88dda5fa21c47ce9bcb0e16"
+        target="_blank"
+        rel="noopener noreferrer">Building network actors with Node Framework</a
+      >
+    </li>
+    <li>
+      <a
+        href="https://github.com/graninas/software-design-in-haskell"
+        target="_blank"
+        rel="noopener noreferrer">List of materials on Software Design in Haskell</a
+      >
+    </li>
+  </ul>
+
+  <p>I’m also giving talks on this topic.</p>
+
+  <ul>
+    <li>
+      <a href="https://www.youtube.com/watch?v=3GKQ4ni2pS0" target="_blank" rel="noopener noreferrer"
+        >Hierarchical Free Monads and Software Design in Functional Programming (talk, English)</a
+      >
+    </li>
+    <li>
+      <a href="https://www.youtube.com/watch?v=ciZL-adDpVQ" target="_blank" rel="noopener noreferrer"
+        >Automatic Whitebox Testing with Free Monads (talk, English)</a
+      >
+    </li>
+    <li>
+      <a href="https://www.youtube.com/watch?v=u1GGqDQyGfc" target="_blank" rel="noopener noreferrer"
+        >Final Tagless vs Free Monads (talk, Russian)</a
+      >
+      |
+      <a
+        href="https://drive.google.com/open?id=1VhS8ySgk2w5RoN_l_Ar_axcE4Dzf97zLw1uuzUJQbCo"
+        target="_blank"
+        rel="noopener noreferrer">slides (English)</a
+      >
+    </li>
+  </ul>
+
+
+  <p>The book has a (self-published) paper version, which is a rarity now:</p>
+
+  <p>
+    <img
+      src="/images/2020/11/screenshot-from-2020-11-20-03-24-47.png"
+      alt="Paper edition of Functional Design and Architecture"
+      loading="lazy"
+    />
+  </p>
+
+  <p>
+    There are two videos demonstrating it:{' '}
+    <a href="https://youtu.be/p7SgliJcFUg" target="_blank" rel="noopener noreferrer">video 1</a>,{' '}
+    <a
+      href="https://twitter.com/graninas/status/1327123294999470080"
+      target="_blank"
+      rel="noopener noreferrer">video 2</a
+    >
+  </p>
+
+  <p>
+    I don’t ship paper copies around the world anymore because of Russian customs (read{' '}
+    <a href="/2021/02/12/paper-book-shipment-problems/">this</a> for explanations), but if you’re in
+    Russia, you can contact me, and I can sell you a copy.
+  </p>
+
+  <p>
+    <a
+      href="https://twitter.com/graninas/status/1348941230080716801"
+      target="_blank"
+      rel="noopener noreferrer">The economics behind the writing of the first edition (Twitter thread)</a
+    >
+  </p>
+
+  <h2>Acknowledgments for the First Edition</h2>
+
+  <p>I’m very thankful to the community and people who gave light to this project.</p>
+
+  <ul>
+    <li>My wife 🙂</li>
+    <li>
+      Manning Publications: editors, correctors, managers and other people related to the project. They
+      did a lot of work over the first five chapters of the book.
+    </li>
+    <li>Reviewers and readers who made a lot of suggestions how to improve the book.</li>
+  </ul>
+
+  <p><strong>All my Patrons and supporters:</strong></p>
+
+  <ul class="name-list">
+    {firstEditionPatrons.map((name) => <li>{name}</li>)}
+  </ul>
+</BookLayout>
+

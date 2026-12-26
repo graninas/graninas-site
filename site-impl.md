@@ -440,6 +440,8 @@ graninas-site/
 
 ### Этап 3. Страницы-разделы
 
+**Статус: выполнено (26.12.2026).** Перенесены все разделы: главная (`src/pages/index.astro`), `/my-books/` (`src/data/books.ts`), 4 страницы книг (`src/layouts/BookLayout.astro`, благодарности — `src/data/patrons.ts`), `/cv-contacts/` (`src/data/contacts.ts`), `/talks-eng/` (`src/data/talks.ts`: 28 докладов, 13 подкастов/интервью, 5 блоков митапов/лекций/кастов), `/creations/` (`src/data/creations.ts` + `src/components/CreationsGroup.astro`, все ссылки сверяются с коллекцией `works` на сборке), `/creations/my-memes-and-pics/` (7 картинок). Сборка — 68 страниц; аудит внутренних ссылок: 811 ссылок, 0 битых.
+
 1. `/creations/`: `src/data/creations.ts` (секции и порядок) + страница, данные из коллекции `works`; заметки про изъятые циклы со ссылкой на Google Docs; починка битых ссылок; ссылка на «Лунное сияние» — на `/2026/07/24/лунное-сияние/`.
 2. `/my-books/`: `src/data/books.ts` + 4 страницы книг по старым URL.
 3. `/cv-contacts/`: `src/data/contacts.ts` + страница (фото, услуги, проекты, опыт).

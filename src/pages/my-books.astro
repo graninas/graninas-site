@@ -1,9 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
+import { books } from '../data/books';
 ---
 
 <Base title="My books" wide>
   <h1>My books</h1>
-  <p class="page-lead">Books on software design and architecture in Haskell.</p>
-  <p class="stub-note">Заглушка: список книг и обложки — этап 3.</p>
+
+  <div class="book-list">
+    {
+      books.map((book) => (
+        <section class="book-row">
+          <a class="book-row__cover" href={book.pageUrl}>
+            <img src={book.cover} alt={book.coverAlt} loading="lazy" />
+          </a>
+          <div class="book-row__body">
+            <h2 class="book-row__title">
+              {book.title}
+              {book.subtitle && <span class="book-row__subtitle"> ({book.subtitle})</span>}
+            </h2>
+            <p class="book-row__meta">
+              {book.publisher}, {book.year}
+            </p>
+            <p class="book-row__links">
+              <a href={book.pageUrl}>Book page</a>
+            </p>
+          </div>
+        </section>
+      ))
+    }
+  </div>
 </Base>
+

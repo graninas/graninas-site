@@ -1,11 +1,112 @@
 ---
 import Base from '../layouts/Base.astro';
+import { talks, podcasts, communities } from '../data/talks';
 ---
 
 <Base title="Talks" wide>
   <h1>Talks</h1>
-  <p class="page-lead">
-    Talks on Functional Programming, Software Design in Haskell, and Functional C++.
+
+  <p>
+    I’m an experienced speaker. I gave more than 20 talks on Functional Programming, Software Design
+    in Haskell, and Functional C++.
   </p>
-  <p class="stub-note">Заглушка: доклады, подкасты, митапы и лекции — этап 3.</p>
+  <p>Feel free to contact me if you want me to be a speaker at your conference!</p>
+
+  <div class="talks-list">
+    {
+      talks.map((talk) => (
+        <article class="talk">
+          {talk.logo && <img class="talk__logo" src={talk.logo} alt="" loading="lazy" />}
+          <div class="talk__body">
+            <h3 class="talk__title">
+              {talk.href ? (
+                <a href={talk.href} target="_blank" rel="noopener noreferrer">
+                  {talk.title}
+                </a>
+              ) : (
+                talk.title
+              )}
+            </h3>
+            <p class="talk__conference">{talk.conference}</p>
+            {talk.links && talk.links.length > 0 && (
+              <p class="talk__links">
+                {talk.links.map((link, index) => (
+                  <span>
+                    {index > 0 && ' · '}
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <hr />
+
+  <h2 id="podcasts">Podcasts and interview</h2>
+
+  <div class="talks-list">
+    {
+      podcasts.map((podcast) => (
+        <article class="talk">
+          <img class="talk__logo" src={podcast.logo} alt="" loading="lazy" />
+          <div class="talk__body">
+            <h3 class="talk__title">
+              <a href={podcast.href} target="_blank" rel="noopener noreferrer">
+                {podcast.title}
+              </a>
+            </h3>
+            {podcast.description && <p class="talk__description">{podcast.description}</p>}
+            {podcast.chapters && (
+              <div class="talk__chapters">
+                <p class="talk__chapters-title">Chapters:</p>
+                <p class="talk__chapters-list">
+                  {podcast.chapters.map((chapter, index) => (
+                    <span>
+                      {index > 0 && ' · '}
+                      <a href={chapter.href} target="_blank" rel="noopener noreferrer">
+                        {chapter.time} {chapter.label}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              </div>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <hr />
+
+  {
+    communities.map((block) => (
+      <section class="community">
+        <h3>{block.title}</h3>
+        <ul class="community__list">
+          {block.items.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {block.footer && (
+          <p class="community__footer">
+            <a href={block.footer.href} target="_blank" rel="noopener noreferrer">
+              → {block.footer.label}
+            </a>
+          </p>
+        )}
+      </section>
+    ))
+  }
 </Base>
+

@@ -413,3 +413,456 @@ pre.preformatted {
   font-size: 0.95rem;
 }
 
+
+/* --- Страницы-разделы ---------------------------------------------------- */
+
+.name-list {
+  columns: 2;
+  column-gap: 2rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.name-list li {
+  break-inside: avoid;
+  margin-bottom: 0.25em;
+}
+
+/* Главная */
+
+.home-books {
+  list-style: none;
+  padding: 0;
+}
+
+.home-books li {
+  margin-bottom: 0.75em;
+}
+
+.home-books__meta {
+  color: var(--text-muted);
+}
+
+/* /my-books/ */
+
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.book-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.book-row__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.book-row__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.book-row__subtitle {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.book-row__meta {
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.book-row__links {
+  margin: 0;
+}
+
+/* /creations/ */
+
+.creations__section {
+  margin-bottom: 3rem;
+}
+
+.creations__section h2 {
+  margin-top: 0;
+}
+
+.creations__note {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.creations__note p {
+  margin-bottom: 0.75em;
+}
+
+.creations__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.creations__list li {
+  margin-bottom: 0.5em;
+}
+
+.creations__lead {
+  margin: 1rem 0 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.creations__linked {
+  color: var(--text-muted);
+}
+
+.creations__contents {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.creations__contents p {
+  margin-bottom: 0.35em;
+}
+
+.creations__contents-title {
+  margin-bottom: 0.75em;
+}
+
+.creations__poetry-title {
+  margin-top: 3.5rem;
+}
+
+
+/* /cv-contacts/ */
+
+.cv-header {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+.cv-photo {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+.cv-header__text h1 {
+  margin: 0 0 0.75rem;
+}
+
+.cv-role {
+  margin: 0 0 0.15em;
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+.cv-book {
+  margin-top: 0.85rem;
+}
+
+.cv-credential {
+  margin: 0.35em 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.cv-services {
+  list-style: none;
+  padding: 0;
+}
+
+.cv-services li {
+  position: relative;
+  margin-bottom: 0.55em;
+  padding-left: 1.1em;
+}
+
+.cv-services li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+.cv-projects-title {
+  margin-top: 1.75rem;
+}
+
+.cv-projects li {
+  margin-bottom: 0.85em;
+}
+
+.cv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0 0 1.25em;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-links li {
+  margin: 0;
+}
+
+.cv-skills {
+  margin: 0;
+}
+
+.cv-skill {
+  margin-bottom: 0.85rem;
+}
+
+.cv-skill dt {
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.cv-skill dd {
+  margin: 0.15rem 0 0;
+}
+
+.cv-job {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cv-job:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cv-job h4 {
+  margin: 0 0 0.35rem;
+}
+
+.cv-job__role {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.cv-job p {
+  margin-bottom: 0.75em;
+}
+
+.cv-job__projects {
+  margin-bottom: 0.35em;
+}
+
+.cv-job__projects-note {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* /talks-eng/ */
+
+.talks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.talk {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.talk__logo {
+  width: 96px;
+  height: auto;
+  max-height: 96px;
+  object-fit: contain;
+  padding: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.talk__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.talk__title a {
+  color: var(--text-heading);
+  text-decoration-color: rgba(229, 229, 229, 0.35);
+}
+
+.talk__title a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.talk__conference {
+  margin: 0 0 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.talk__links,
+.talk__description {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.talk__description {
+  color: var(--text-muted);
+}
+
+.talk__chapters {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.talk__chapters-title {
+  margin: 0 0 0.25rem;
+  color: var(--text-muted);
+}
+
+.talk__chapters-list {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.community {
+  margin-bottom: 2rem;
+}
+
+.community h3 {
+  margin: 2rem 0 0.75rem;
+}
+
+.community__list {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.community__list li {
+  margin-bottom: 0.4em;
+}
+
+.community__footer {
+  margin-top: 0.75rem;
+}
+
+/* Страницы книг */
+
+.book-page__header h1 {
+  margin-bottom: 1.5rem;
+}
+
+.book-page__cover {
+  float: right;
+  width: min(300px, 38%);
+  height: auto;
+  margin: 0.25rem 0 1.5rem 2.25rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.book-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.book-page__actions li {
+  margin: 0;
+}
+
+.book-page::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.book-page__content ul {
+  padding-left: 1.4em;
+}
+
+.book-page__content li {
+  margin-bottom: 0.5em;
+}
+
+.book-page__content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.book-page .work__back {
+  clear: both;
+}
+
+/* Галерея («Весёлые картинки») */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .book-row {
+    grid-template-columns: 130px 1fr;
+    gap: 1.25rem;
+  }
+
+  .cv-header {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-photo {
+    max-width: 260px;
+  }
+
+  .talk {
+    grid-template-columns: 64px 1fr;
+    gap: 1rem;
+  }
+
+  .talk__logo {
+    width: 64px;
+  }
+
+  .book-page__cover {
+    float: none;
+    display: block;
+    width: min(240px, 60%);
+    margin: 0 auto 1.5rem;
+  }
+
+  .name-list {
+    columns: 1;
+  }
+}
+

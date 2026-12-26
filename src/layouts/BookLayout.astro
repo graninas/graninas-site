@@ -1,0 +1,48 @@
+---
+import Base from './Base.astro';
+
+interface BookAction {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  lang?: 'en' | 'ru';
+  cover: string;
+  coverAlt: string;
+  actions?: BookAction[];
+}
+
+const { title, lang = 'en', cover, coverAlt, actions = [] } = Astro.props;
+const backLabel = lang === 'ru' ? '← Все книги' : '← All books';
+---
+
+<Base title={title} lang={lang} wide>
+  <article class="book-page">
+    <header class="book-page__header">
+      <h1>{title}</h1>
+      <img class="book-page__cover" src={cover} alt={coverAlt} />
+    </header>
+
+    {
+      actions.length > 0 && (
+        <ul class="book-page__actions">
+          {actions.map((action) => (
+            <li>
+              <a href={action.href} target="_blank" rel="noopener noreferrer">
+                {action.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="book-page__content">
+      <slot />
+    </div>
+
+    <p class="work__back"><a href="/my-books/">{backLabel}</a></p>
+  </article>
+</Base>

@@ -1,9 +1,61 @@
 ---
+import { getCollection } from 'astro:content';
+import CreationsGroup from '../components/CreationsGroup.astro';
 import Base from '../layouts/Base.astro';
+import {
+  creationsSections,
+  poetrySections,
+  poetryTitle,
+  type CreationsGroupData,
+  type CreationsSection,
+} from '../data/creations';
+
+const works = await getCollection('works', (entry) => !entry.data.draft);
+const worksByPermalink = new Map(works.map((work) => [work.data.permalink, work]));
+
+function resolvePermalink(section: CreationsSection, permalink: string): string {
+  const work = worksByPermalink.get(permalink);
+  if (!work) {
+    throw new Error(
+      `creations.ts: нет произведения с permalink «${permalink}» (секция «${section.id}»)`,
+    );
+  }
+  return work.data.permalink;
+}
+
+function toGroup(section: CreationsSection): CreationsGroupData {
+  return {
+    id: section.id,
+    title: section.title,
+    note: section.note ?? [],
+    items: (section.items ?? []).map((item) => ({
+      href: resolvePermalink(section, item.permalink),
+      label: item.label,
+      lead: item.lead,
+    })),
+    linkedIntro: section.linkedIntro
+      ? {
+          href: resolvePermalink(section, section.linkedIntro.permalink),
+          label: section.linkedIntro.linkLabel,
+          after: section.linkedIntro.after,
+        }
+      : undefined,
+    extraTitle: section.extraTitle,
+    extra: section.extra ?? [],
+  };
+}
+
+const storyGroups = creationsSections.map(toGroup);
+const poetryGroups = poetrySections.map(toGroup);
 ---
 
 <Base title="Творчество" lang="ru" wide>
   <h1>Творчество</h1>
-  <p class="page-lead">Рассказы, стихи и почти стихи.</p>
-  <p class="stub-note">Заглушка: разделы и списки произведений — этап 3.</p>
+
+  {storyGroups.map((group) => <CreationsGroup group={group} />)}
+
+  <h2 class="creations__poetry-title">{poetryTitle}</h2>
+
+  {poetryGroups.map((group) => <CreationsGroup group={group} />)}
 </Base>
+

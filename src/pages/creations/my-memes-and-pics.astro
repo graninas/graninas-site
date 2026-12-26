@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const pictures = [
+  '/images/2019/02/11.png',
+  '/images/2019/02/8-2.png',
+  '/images/2019/02/5.jpg',
+  '/images/2019/02/3.png',
+  '/images/2019/02/9.png',
+  '/images/2020/05/photo_4214024-03-2019_19-41-02.jpg',
+  '/images/2020/05/photo_4354030-03-2019_18-55-03.jpg',
+];
+---
+
+<Base title="Веселые картинки моего авторства :)" lang="ru" wide>
+  <h1>Веселые картинки моего авторства :)</h1>
+
+  <div class="gallery">
+    {pictures.map((src) => <img src={src} alt="" loading="lazy" />)}
+  </div>
+
+  <p class="work__back"><a href="/creations/">← К списку произведений</a></p>
+</Base>

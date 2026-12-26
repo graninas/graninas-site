@@ -1,0 +1,75 @@
+---
+import { DOCUMENT_LINK, type CreationsGroupData } from '../data/creations';
+
+interface Props {
+  group: CreationsGroupData;
+}
+
+const { group } = Astro.props;
+---
+
+<section class="creations__section" id={group.id}>
+  <h2>{group.title}</h2>
+
+  {
+    group.note.length > 0 && (
+      <div class="creations__note">
+        {group.note.map((line) => {
+          const [before, after] = line.split('{doc}');
+          return (
+            <p>
+              <em>{before}</em>
+              {after !== undefined && (
+                <em>
+                  <a href={DOCUMENT_LINK.href} target="_blank" rel="noopener noreferrer">
+                    {DOCUMENT_LINK.label}
+                  </a>
+                  {after}
+                </em>
+              )}
+            </p>
+          );
+        })}
+      </div>
+    )
+  }
+
+  {
+    group.items.length > 0 && (
+      <ul class="creations__list">
+        {group.items.map((item) => (
+          <li>
+            {item.lead && <p class="creations__lead">{item.lead}</p>}
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    group.linkedIntro && (
+      <p class="creations__linked">
+        <em>
+          <a href={group.linkedIntro.href}>{group.linkedIntro.label}</a>
+          {group.linkedIntro.after}
+        </em>
+      </p>
+    )
+  }
+
+  {
+    group.extra.length > 0 && (
+      <div class="creations__contents">
+        {group.extraTitle && (
+          <p class="creations__contents-title">
+            <strong>{group.extraTitle}</strong>
+          </p>
+        )}
+        {group.extra.map((line) => (
+          <p>{line}</p>
+        ))}
+      </div>
+    )
+  }
+</section>

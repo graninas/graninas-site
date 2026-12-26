@@ -1,13 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
+import { books } from '../data/books';
 ---
 
 <Base>
   <h1>Hello Friend!</h1>
-  <p class="page-lead">
-    My name is Alexander Granin. I’m a passionate software developer, speaker, researcher, and
-    writer.
+
+  <p>My name is Alexander Granin.</p>
+
+  <p>
+    I’m a passionate software developer, speaker, researcher, and writer. I have more than 10 years
+    of experience, full of technical achievements and my own deep ideas.
   </p>
-  <p class="stub-note">Заглушка: содержимое главной (книги, ссылки на разделы) — этап 3.</p>
+
+  <p>
+    My favorite language is Haskell, and I’m a big fan of Functional Programming. I do a lot of
+    research in these fields, I write books, give talks, compose educational videos, develop
+    open-source projects, and more.
+  </p>
+
+  <p>Consider my books:</p>
+
+  <ul class="home-books">
+    {
+      books.map((book) => (
+        <li>
+          <a href={book.pageUrl}>{book.title}</a>
+          <span class="home-books__meta">
+            {book.subtitle
+              ? ` (${book.subtitle}, ${book.publisher}, ${book.year})`
+              : ` (${book.publisher}, ${book.year})`}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p>
+    I’m also a Sci-Fi writer. You can find my <a href="/creations/">creations</a> on this site.
+  </p>
+
+  <p>Welcome!</p>
 </Base>
+
 

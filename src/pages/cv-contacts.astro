@@ -1,9 +1,138 @@
 ---
 import Base from '../layouts/Base.astro';
+import { cv } from '../data/contacts';
 ---
 
 <Base title="CV & Contacts">
-  <h1>CV &amp; Contacts</h1>
-  <p class="page-lead">Software Architect, Team Lead, Haskell Consultant, Author, Speaker.</p>
-  <p class="stub-note">Заглушка: CV, опыт работы, проекты и контакты — этап 3.</p>
+  <div class="cv-header">
+    <img class="cv-photo" src={cv.photo} alt={cv.photoAlt} />
+    <div class="cv-header__text">
+      <h1>{cv.name}</h1>
+      {cv.roles.map((role) => <p class="cv-role">{role}</p>)}
+      <p class="cv-book">
+        {cv.bookNote.prefix}
+        <a href={cv.bookNote.link.href} target="_blank" rel="noopener noreferrer">
+          {cv.bookNote.link.label}
+        </a>
+      </p>
+      {cv.credentials.map((credential) => <p class="cv-credential">{credential}</p>)}
+    </div>
+  </div>
+
+  <h2>{cv.headline}</h2>
+  <p>{cv.intro}</p>
+
+  <h3>{cv.servicesTitle}</h3>
+  <ul class="cv-services">
+    {cv.services.map((service) => <li>{service}</li>)}
+  </ul>
+
+  <h3>{cv.benefitsTitle}</h3>
+  <ul>
+    {cv.benefits.map((benefit) => <li>{benefit}</li>)}
+  </ul>
+
+  <p class="cv-projects-title"><strong>{cv.projectsTitle}</strong></p>
+  <ul class="cv-projects">
+    {
+      cv.projects.map((project) => (
+        <li>
+          <a href={project.href} target="_blank" rel="noopener noreferrer">
+            {project.label}
+          </a>
+          , {project.description}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h4>{cv.portfolioTitle}</h4>
+  <ul class="cv-links">
+    {
+      cv.portfolio.map((item) => (
+        <li>
+          <a href={item.href} target="_blank" rel="noopener noreferrer">
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h4>{cv.contactsTitle}</h4>
+  <ul class="cv-links">
+    {
+      cv.contacts.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            target={item.href.startsWith('http') ? '_blank' : undefined}
+            rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <hr />
+
+  <h2>Experience</h2>
+
+  <dl class="cv-skills">
+    {
+      cv.skills.map((skill) => (
+        <div class="cv-skill">
+          <dt>{skill.label}</dt>
+          <dd>{skill.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <hr />
+
+  <h3>{cv.experienceTitle}</h3>
+
+  <div class="cv-experience">
+    {
+      cv.experience.map((entry) => (
+        <section class="cv-job">
+          <h4>{entry.company}</h4>
+          <p class="cv-job__role">
+            {entry.role}
+            <br />
+            {entry.period}
+          </p>
+          {entry.summary && <p>{entry.summary}</p>}
+          {entry.projects && (
+            <p class="cv-job__projects">
+              <strong>{entry.projects.length > 1 ? 'Projects' : 'Project'}:</strong>{' '}
+              {entry.projects.map((project, index) => (
+                <span>
+                  {index > 0 && ' · '}
+                  <a href={project.href} target="_blank" rel="noopener noreferrer">
+                    {project.label}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
+          {entry.projectsNote && <p class="cv-job__projects-note">{entry.projectsNote}</p>}
+          {entry.responsibilities && (
+            <p>
+              <strong>Responsibilities:</strong> {entry.responsibilities}
+            </p>
+          )}
+          {entry.technologies && (
+            <p>
+              <strong>Technologies:</strong> {entry.technologies}
+            </p>
+          )}
+        </section>
+      ))
+    }
+  </div>
 </Base>
+

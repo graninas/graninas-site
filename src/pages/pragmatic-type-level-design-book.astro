@@ -1,0 +1,70 @@
+---
+import BookLayout from '../layouts/BookLayout.astro';
+import { books } from '../data/books';
+import { ptldPatrons } from '../data/patrons';
+
+const book = books[1];
+---
+
+<BookLayout
+  title="Pragmatic Type Level Design"
+  cover={book.cover}
+  coverAlt={book.coverAlt}
+  actions={[
+    {
+      label: 'Buy Pragmatic Type-Level Design on LeanPub',
+      href: 'https://leanpub.com/pragmatic-type-level-design',
+    },
+  ]}
+>
+  <p>
+    <strong><em>Pragmatic Type-Level Design</em></strong> is a groundbreaking exploration of type-level
+    programming. Unlike other books flirting with a type system and mathematics, this book emphasizes
+    practical applications: best practices, use cases, design patterns, principles, and application
+    architectures universal to various statically typed languages, such as Scala, Rust, Haskell, C++,
+    OCaml, and F#. The model language is Haskell, but there is a Rosetta Stone part with the same ideas
+    translated to Scala 3 and Rust.
+  </p>
+
+  <p>
+    Russian edition:{' '}
+    <a href="/проектирование-на-уровне-типов-систе/">Проектирование на уровне типов</a> (ДМК-Пресс,
+    2025)
+  </p>
+
+  <p>
+    The book is approachable to mere developers like me. It is engaging, systematic, full of fun
+    examples, and well-written. It is academism-free. You won’t find anything related to Category
+    Theory, Type Theory, or Abstract Algebra in it. There is no math at all. The book proves that heavy
+    math concepts are unnecessary to benefit from type-level programming.
+  </p>
+
+  <p>
+    With its focus on practical outcomes and real-world business needs,{' '}
+    <strong><em>Pragmatic Type-Level Design</em></strong> is a must-read for software architects,
+    functional programmers, and engineers who want to elevate their designs beyond the value level. This
+    book teaches the <em>how</em> and <em>why</em> of type-level programming, ensuring readers can make
+    informed, rational design decisions in their projects.
+  </p>
+
+  <p>
+    <a
+      href="https://github.com/graninas/Pragmatic-Type-Level-Design"
+      target="_blank"
+      rel="noopener noreferrer">Book’s repo on GitHub</a
+    >
+  </p>
+
+  <p>
+    You’ll also find the book enjoyable. My experience in technical and creative writing ensures a
+    well-crafted, engaging reading experience.
+  </p>
+
+  <h2>Acknowledgments</h2>
+
+  <p>I’m very thankful to all my Patreon supporters for helping me know that my work is needed:</p>
+
+  <ul class="name-list">
+    {ptldPatrons.map((name) => <li>{name}</li>)}
+  </ul>
+</BookLayout>
