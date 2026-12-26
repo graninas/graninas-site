@@ -464,7 +464,7 @@ graninas-site/
 
 ### Этап 5. Проверка и запуск
 
-**Статус: в работе (26.12.2026).** Репозиторий на GitHub (`graninas/graninas-site`, ветка `main`), workflow деплоя отработал, сайт доступен на `https://graninas.com/` (DNS настроен, HTTPS, кастомный домен в GitHub Pages). Проверено на проде: все 5 разделов, страницы книг, произведения (включая кириллические URL), `robots.txt`, `sitemap-index.xml`, кастомная 404, CSS и шрифты. Осталось: Google Search Console, вывод старого домена из эксплуатации, опционально — Lighthouse и замена favicon.
+**Статус: в работе (26.12.2026).** Репозиторий на GitHub (`graninas/graninas-site`, ветка `main`), workflow деплоя отработал, сайт доступен на `https://graninas.com/` (DNS настроен, HTTPS, кастомный домен в GitHub Pages). Проверено на проде: все 5 разделов, страницы книг, произведения (включая кириллические URL), `robots.txt`, `sitemap-index.xml`, кастомная 404, CSS и шрифты. Favicon заменён на оригинальную иконку автора: `public/favicon.png` (источник `src/favicon.png`), сгенерированы `public/favicon.ico` (16/32/48) и `public/apple-touch-icon.png` (180×180), ссылки обновлены в `Base.astro`, старый `favicon.svg` (логотип Astro) удалён. Осталось: Google Search Console, вывод старого домена из эксплуатации, опционально — Lighthouse.
 
 1. Ручной обход: главная, все 5 разделов, 3–5 произведений (проза/стихи), мобильная ширина.
 2. Lighthouse (Performance/Accessibility/SEO) на главной и на произведении.
