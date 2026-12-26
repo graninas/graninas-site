@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <p class="footer__about">{site.about}</p>
+  <ul class="footer__socials">
+    {
+      site.socials.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            target={item.href.startsWith('http') ? '_blank' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="footer__copy">© {year} {site.author}</p>
+</footer>

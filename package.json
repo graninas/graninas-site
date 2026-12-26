@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/alegreya": "^6.0.0",
+    "@fontsource/merriweather": "^6.0.0",
     "astro": "^7.5.2"
   }
 }

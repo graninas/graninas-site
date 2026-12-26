@@ -1,0 +1,52 @@
+---
+import '@fontsource/merriweather/cyrillic-400.css';
+import '@fontsource/merriweather/latin-400.css';
+import '@fontsource/merriweather/cyrillic-400-italic.css';
+import '@fontsource/merriweather/latin-400-italic.css';
+import '@fontsource/merriweather/cyrillic-700.css';
+import '@fontsource/merriweather/latin-700.css';
+import '@fontsource/alegreya/cyrillic-600.css';
+import '@fontsource/alegreya/latin-600.css';
+import '@fontsource/alegreya/cyrillic-700.css';
+import '@fontsource/alegreya/latin-700.css';
+import '../styles/global.css';
+
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: 'ru' | 'en';
+  wide?: boolean;
+}
+
+const { title, description = site.description, lang = 'en', wide = false } = Astro.props;
+
+const pageTitle = title ? `${title} — ${site.title}` : `${site.title} — ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <div class:list={['page', { 'page--wide': wide }]}>
+      <Header />
+      <main class="main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

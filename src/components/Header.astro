@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+import Nav from './Nav.astro';
+---
+
+<header class="header">
+  <a class="header__brand" href="/">
+    <span class="header__title">{site.title}</span>
+    <span class="header__tagline">{site.tagline}</span>
+  </a>
+  <Nav />
+</header>

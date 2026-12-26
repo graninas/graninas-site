@@ -412,6 +412,8 @@ graninas-site/
 
 ### Этап 1. Каркас сайта
 
+**Статус: выполнено (26.12.2026).** Созданы конфиг, стили, данные, шапка/подвал, 5 страниц-заглушек и 404, подключены шрифты `@fontsource/*`, добавлены файлы GitHub Pages (`CNAME`, `.nojekyll`, workflow). `npm run build` зелёный, все разделы открываются в dev-режиме.
+
 1. `astro.config.mjs`: `site: 'https://graninas.com'`, `trailingSlash: 'always'`, `redirects` (пока пустой/заготовка).
 2. `src/styles/global.css`: палитра, типографика, базовые стили.
 3. `src/data/site.ts`, `Base.astro`, `Header.astro`, `Nav.astro`, `Footer.astro`.

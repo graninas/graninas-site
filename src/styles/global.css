@@ -1,0 +1,394 @@
+/* ---------------------------------------------------------------------------
+   Inside a Black Hole — глобальные стили
+   Палитра и шрифты перенесены со старого сайта (Twenty Sixteen, тёмная тема):
+   фон #262626, панели #1a1a1a, акцент #9ADFFD, текст #E5E5E5,
+   Merriweather (текст) + Alegreya (заголовки).
+--------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #262626;
+  --bg-elevated: #1a1a1a;
+  --border: #3d3d3d;
+  --text: #e5e5e5;
+  --text-heading: #e5e5e5;
+  --text-muted: #a6a6a6;
+  --accent: #9adffd;
+
+  --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --font-display: 'Alegreya', 'Merriweather', Georgia, serif;
+
+  --content-width: 720px;
+  --wide-width: 960px;
+  --page-padding: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 400;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* --- Каркас страницы ----------------------------------------------------- */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+.page--wide {
+  max-width: var(--wide-width);
+}
+
+.main {
+  flex: 1 0 auto;
+  padding: 3rem 0 4rem;
+}
+
+/* --- Типографика --------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 1.25rem;
+  color: var(--text-heading);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+  margin-top: 2rem;
+}
+
+h4 {
+  font-size: 1.15rem;
+  margin-top: 1.75rem;
+}
+
+p {
+  margin: 0 0 1.25em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(154, 223, 253, 0.45);
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+strong {
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+ul,
+ol {
+  margin: 0 0 1.25em;
+  padding-left: 1.4em;
+}
+
+li {
+  margin-bottom: 0.4em;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid var(--border);
+  color: var(--text-muted);
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  background: var(--bg-elevated);
+  border-radius: 3px;
+}
+
+pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  line-height: 1.55;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
+/* Стихотворные блоки из WordPress (wp-block-verse): шрифт как у основного текста */
+pre.verse {
+  margin: 1.75rem 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-x: visible;
+}
+
+pre.preformatted {
+  margin: 1.75rem 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+/* --- Шапка и навигация --------------------------------------------------- */
+
+.header {
+  padding: 2.75rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.header__brand {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-decoration: none;
+}
+
+.header__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--text-heading);
+  transition: color 0.15s ease;
+}
+
+.header__brand:hover .header__title {
+  color: var(--accent);
+}
+
+.header__tagline {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.nav {
+  margin-top: 1.25rem;
+}
+
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__item {
+  margin: 0;
+}
+
+.nav__link {
+  display: inline-block;
+  padding-bottom: 2px;
+  font-size: 0.95rem;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.nav__link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.nav__link--active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* --- Страницы-заглушки (до переноса контента) ---------------------------- */
+
+.page-lead {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.stub-note {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* --- Подвал -------------------------------------------------------------- */
+
+.footer {
+  margin-top: auto;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer__about {
+  max-width: 46rem;
+}
+
+.footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__socials li {
+  margin: 0;
+}
+
+.footer__socials a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer__socials a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.footer__copy {
+  margin: 0;
+}
+
+/* --- Адаптивность -------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  :root {
+    --page-padding: 18px;
+  }
+
+  body {
+    font-size: 1rem;
+  }
+
+  .header {
+    padding-top: 2rem;
+  }
+
+  .header__title {
+    font-size: 1.65rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.45rem;
+  }
+
+  .main {
+    padding: 2rem 0 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  a,
+  .header__title,
+  .nav__link {
+    transition: none;
+  }
+}
+
